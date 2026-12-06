@@ -1,24 +1,22 @@
-def solution(number,word):
-    
-    if len(word) != number:
-        return 0
-    
-    list = []
-    for i in word:
-        if i not in list:
-            list.append(i)
-            
-    word1 = ""
-    for x in list:
-        word1 += x
-        
-    return word1
-    
+def solution(number: int, word: str) -> str:
+    if number <= 0 or not word:
+        return ""
+
+    word = word[:number]
+    result = []
+
+    for ch in word:
+        if not result or ch != result[-1]:
+            result.append(ch)
+
+    return "".join(result)
+
+
 def main():
     number = int(input().strip())
     word = input().strip()
-    
-    print(solution(number,word))
-    
+    print(solution(number, word))
+
+
 if __name__ == "__main__":
     main()
